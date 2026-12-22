@@ -1,5 +1,8 @@
 # Session 9 prompt (paste as the first message)
 
+Model for this chat: **Opus 5.6** (a build from a finished specification). The review readers run on **Fable 5.2**.
+Choose the model in the model picker before you paste; the prompt cannot set it.
+
 ```
 Read CLAUDE.md §6, then docs/handoff-2026-12-22-s8.md, then DECISIONS D-059–D-068 and
 docs/research/H-community-in-the-app.md (rev 2), then in C:\Users\Damir\Claude\Projects\Spixi-Community:
@@ -34,8 +37,10 @@ Do not start building until I say "go".
 
 ## Grade (G)
 Cloud checks as in spike 1 (D-063): Community.Core builds with 0 warnings, unit tests, contract test, the page in
-Chrome in both themes, each deliberate break of spec §7 turns its test red. Then the adversarial review loop
-(ask me before you start sub-agents). The real build and the walk are on my PC.
+Chrome in both themes, each deliberate break of spec §7 turns its test red. Then the adversarial review loop:
+fresh read-only sub-agents on the model Fable 5.2 (ask me before you start them). Their first target is the replay
+of the spike-1 event log with the new channel rules (spec §3 rule 6, O3): a fault there can damage the data of a
+running community. The real build and the walk are on my PC.
 
 ## Export (E)
 Handoff, status log, lessons, DECISIONS rows (from D-069), commit messages (no AI attribution), session-10 prompt
