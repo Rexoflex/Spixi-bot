@@ -85,10 +85,11 @@ community runs on its own ports 8011 / 1884). Not yet: CI (the repository is not
 phones, notices. **Product target (D-065):** a community is just an address; the member lands in a native group chat
 with channels, no Mini App → **way C**, a change in the new Spixi app only (study `docs/research/H-community-in-the-app.md`).
 **First cut (D-066):** addresses visible, emoji reactions, kick, ban, channel management by an admin panel page; tips next.
-**Batch 2 is specified, not built (D-067):** protocol v2 + admin panel page, `Spixi-Community/docs/spec-batch-2.md`.
+**Batch 2 is built and reviewed (CLEAN after round 4), not walked (D-069 – D-071):** protocol v2 + members and channels panels in the room page;
+walk sheet `Spixi-Community/docs/batch-2-walk.md`.
 **Plan (D-068):** batch 2 → batch 3 (C# protocol library of the adapter, in `Spixi-Community`) → spike H §6 in a second
 clone of the Spixi app → wiring as a Spixi-project item (lead approves) → server, load test, CI. Work goes on before
 the freeze; a merge into the release client is decided after the spike.
-NEXT: Damir pastes `docs/prompts/session-9.md` into a new chat (batch 2).
-Next free DECISIONS number: **D-069**.
-**NEXT SESSION: read `docs/handoff-2026-12-22-s8.md` FIRST.**
+NEXT: Damir's walk of batch 2, then `docs/prompts/session-10.md`.
+Next free DECISIONS number: **D-073**.
+**NEXT SESSION: read `docs/handoff-2026-12-22-s9.md` FIRST.**

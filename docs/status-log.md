@@ -105,3 +105,14 @@ One entry per session, newest last. `CLAUDE.md` §6 only points at the latest ha
 - Same day, close: plan approved (D-068): batch 2 → batch 3 (C# protocol library, no contact to Spixi) → spike in a second
   clone → wiring in the Spixi project → server, load test, CI. Work goes on before the freeze; a merge into the release
   client is decided after the spike. Estimate 7–9 sessions.
+
+## Session 9 · 2026-12-22 · batch 2 built: protocol v2 and the admin panel
+
+- Specification checked against the code: ten corrections, two answers of Damir (D-069), then "go".
+- Built in `Spixi-Community`: channels, roles, kick, ban, reactions, member list, welcome message (engine split into
+  three files), room page with members and channels panels, unit tests 37 → 68, contract test 112 → 828 checks, fixture of the
+  spike-1 log, walk sheet `docs/batch-2-walk.md`. D-070, lessons L43–L45.
+- A fault of spike 1 found and fixed: the answer to a repeated post could hide a lost push.
+- Adversarial review (Damir: yes): four rounds, nine fresh readers, 10 / 4 / 1 / 0 MAJOR, **CLEAN** (`docs/reviews/session-9-verdict.md`).
+  Protocol changed: a key per member, numbered admin calls, a run id (D-071). Unit tests 68 → 120, contract test 828 → 1,226 checks. L46–L49.
+- Not done: CI, the real build, the walk.
