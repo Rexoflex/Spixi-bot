@@ -82,6 +82,9 @@ rewritten after the spike. Model (D-060): room = **Spixi Mini App + a service be
 **Spike 1 is built** in the new repository `C:\Users\Damir\Claude\Projects\Spixi-Community` (D-062): engine,
 host, Mini App, contract test, scripts. **Spike 1 is walked: PASS, 15 of 15 rows** (D-064; round trip ≈ 70 ms; the
 community runs on its own ports 8011 / 1884). Not yet: CI (the repository is not on GitHub), a review loop, load,
-phones, notices. NEXT: choose the next batch with Damir (`docs/prompts/session-9.md`).
-Next free DECISIONS number: **D-065**.
+phones, notices. **Product target (D-065):** a community is just an address; the member lands in a native group chat
+with channels, no Mini App → **way C**, a change in the new Spixi app only (study `docs/research/H-community-in-the-app.md`).
+**First cut (D-066):** addresses visible, emoji reactions, kick, ban, channel management by an admin panel page; tips next.
+NEXT: Damir takes H to the Spixi project's main chat (spike H §6) and to the lead; here: `docs/prompts/session-9.md`.
+Next free DECISIONS number: **D-067**.
 **NEXT SESSION: read `docs/handoff-2026-12-22-s8.md` FIRST.**

@@ -94,3 +94,8 @@ One entry per session, newest last. `CLAUDE.md` §6 only points at the latest ha
 - Walk of spike 1 the same day: **PASS, 15 of 15 rows** (D-064). Round trip 70–71 ms; 500 KB payload in 291 ms; store 1–6 ms.
   Three setup faults found and fixed in the scripts (existing `QuIXI` folder, port 8001 in use, broker in WSL); the
   community now runs on its own ports 8011 / 1884. Lessons L40, L41.
+- After the walk: Damir set the product target (D-065): a community is just an address, the member lands in a native
+  group chat with channels, no Mini App; way C (a change in the new Spixi app only). Read-only study
+  `docs/research/H-community-in-the-app.md`: design C1 (local room + adapter), size, risks, the spike that must come first.
+- Same day, after H: Damir decided the first cut (D-066): addresses visible, emoji reactions, kick, ban, channel management
+  through an admin panel page; tips next. H is now rev 2.
