@@ -87,9 +87,10 @@ with channels, no Mini App → **way C**, a change in the new Spixi app only (st
 **First cut (D-066):** addresses visible, emoji reactions, kick, ban, channel management by an admin panel page; tips next.
 **Batch 2 is built, reviewed (CLEAN after round 4) and walked (PASS, 16 of 16; D-069 – D-073):** protocol v2 + members and channels panels in the room page;
 walk sheet `Spixi-Community/docs/batch-2-walk.md`.
-**Plan (D-068):** batch 2 → batch 3 (C# protocol library of the adapter, in `Spixi-Community`) → spike H §6 in a second
-clone of the Spixi app → wiring as a Spixi-project item (lead approves) → server, load test, CI. Work goes on before
-the freeze; a merge into the release client is decided after the spike.
-NEXT: `docs/prompts/session-10.md` (batch 3; its first question is whether it comes before the spike).
-Next free DECISIONS number: **D-074**.
-**NEXT SESSION: read `docs/handoff-2026-12-22-s9.md` FIRST.**
+**Plan (D-068, order changed by D-074):** batch 2 ✅ → **spike in a second clone of the Spixi app** (brief
+`Spixi-Community/docs/spike-app.md`, prompt `spike-app-prompt.md` beside it; it runs in the Spixi project, throw-away code) → batch 3 (C# protocol
+library, in the shape that the spike shows; not needed with C2) → wiring as a Spixi-project item (lead approves) → server, load test, CI. Work goes on
+before the freeze; a merge into the release client is decided after the spike.
+NEXT: the spike (paste `Spixi-Community/docs/spike-app-prompt.md` in the main chat of the Spixi project). After its result: `docs/prompts/session-11.md`.
+Next free DECISIONS number: **D-075**.
+**NEXT SESSION: read `docs/handoff-2026-12-22-s10.md` FIRST.**

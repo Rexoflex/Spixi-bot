@@ -117,3 +117,11 @@ One entry per session, newest last. `CLAUDE.md` §6 only points at the latest ha
   Protocol changed: a key per member, numbered admin calls, a run id (D-071). Unit tests 68 → 120, contract test 828 → 1,226 checks. L46–L49.
 - Not done: CI, the real build, the walk.
 - Walk of batch 2 the same day: **PASS, 16 of 16 rows** (D-073). One script fault found and fixed (`start-broker.ps1`). L50, L51.
+
+## Session 10 · 2026-12-22 · the app spike comes before batch 3; spike specified
+
+- First question of the prompt answered: the spike first (D-074, Damir). Batch 3 waits for its result. No code was written.
+- Study H checked again at the source (app `bdb7d571`, its Core copy): eleven corrections, in `Spixi-Community/docs/spike-app.md` §2.
+- Written: the brief `spike-app.md`, the prompt `spike-app-prompt.md` (both in `Spixi-Community/docs/`), `docs/prompts/session-11.md`.
+- Review of the brief (Damir: yes): three fresh read-only readers (Core, app, protocol and procedure), 4 / 6 / 7 findings marked MAJOR, some of them the
+  same. Brief corrected. The corrections had no fresh reader. L52, L53.
