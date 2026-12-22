@@ -116,3 +116,4 @@ One entry per session, newest last. `CLAUDE.md` §6 only points at the latest ha
 - Adversarial review (Damir: yes): four rounds, nine fresh readers, 10 / 4 / 1 / 0 MAJOR, **CLEAN** (`docs/reviews/session-9-verdict.md`).
   Protocol changed: a key per member, numbered admin calls, a run id (D-071). Unit tests 68 → 120, contract test 828 → 1,226 checks. L46–L49.
 - Not done: CI, the real build, the walk.
+- Walk of batch 2 the same day: **PASS, 16 of 16 rows** (D-073). One script fault found and fixed (`start-broker.ps1`). L50, L51.

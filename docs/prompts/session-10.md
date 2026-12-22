@@ -3,7 +3,7 @@
 Use it after the review and the walk of batch 2.
 
 ```
-Read CLAUDE.md §6, then docs/handoff-2026-12-22-s9.md, then DECISIONS D-065, D-066, D-068–D-072 and
+Read CLAUDE.md §6, then docs/handoff-2026-12-22-s9.md, then DECISIONS D-065, D-066, D-068–D-073 and
 docs/research/H-community-in-the-app.md (rev 2), then in C:\Users\Damir\Claude\Projects\Spixi-Community:
 docs/protocol.md (v2), miniapp/io.ixian.community/app/js/community-client.js, tests/contract/run.mjs.
 Precondition: batch 2 is reviewed and walked (its DECISIONS row says PASS); both repositories are clean.
