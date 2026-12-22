@@ -99,3 +99,9 @@ One entry per session, newest last. `CLAUDE.md` §6 only points at the latest ha
   `docs/research/H-community-in-the-app.md`: design C1 (local room + adapter), size, risks, the spike that must come first.
 - Same day, after H: Damir decided the first cut (D-066): addresses visible, emoji reactions, kick, ban, channel management
   through an admin panel page; tips next. H is now rev 2.
+- Same day, last: batch 2 specified (D-067): community protocol v2 + admin panel page, `Spixi-Community/docs/spec-batch-2.md`;
+  admins managed from the panel (owner role). Not built: the build starts in a new chat on Damir's "go". The app part is a
+  separate fork after the release freeze. L42.
+- Same day, close: plan approved (D-068): batch 2 → batch 3 (C# protocol library, no contact to Spixi) → spike in a second
+  clone → wiring in the Spixi project → server, load test, CI. Work goes on before the freeze; a merge into the release
+  client is decided after the spike. Estimate 7–9 sessions.

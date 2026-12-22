@@ -1,47 +1,44 @@
 # Session 9 prompt (paste as the first message)
 
 ```
-Read CLAUDE.md §6, then docs/handoff-2026-12-22-s8.md, then DECISIONS D-059–D-066 and docs/research/H-community-in-the-app.md, then in
-C:\Users\Damir\Claude\Projects\Spixi-Community: README.md, docs/protocol.md, docs/spike-1-walk.md.
-Precondition: Spixi-bot rework/bot is clean (session-8 documents committed); Spixi-Community has its first commit;
-spike 1 is walked: PASS, 15 of 15 rows (D-064; Spixi-Community docs/spike-1-walk.md §E).
-Already decided: D-059 (community bot on QuIXI as is; additions only when absolutely necessary), D-060 (room =
-Mini App + service), D-061 (new repository; spike on my Windows PC), D-062 (spike 1 as built), D-063 (the cloud
-can compile dependency-free projects; CI is the gate), D-064 (spike 1 passed; own ports 8011 / 1884), D-065 (target:
-a community is just an address, native room with channels, no Mini App for members; way C = a change in the new
-Spixi app only), D-066 (first cut: addresses visible, emoji reactions, kick, ban, channel management through an
-admin panel page; tips next). BE asks deferred (D-042). No AI attribution (D-046).
-Work in the connected folders; git with --no-optional-locks; I commit and push.
+Read CLAUDE.md §6, then docs/handoff-2026-12-22-s8.md, then DECISIONS D-059–D-068 and
+docs/research/H-community-in-the-app.md (rev 2), then in C:\Users\Damir\Claude\Projects\Spixi-Community:
+docs/spec-batch-2.md (the specification of this session), docs/protocol.md, README.md, and the code it names.
+Precondition: Spixi-bot rework/bot is clean and equal to origin; Spixi-Community is clean, HEAD "Batch 2
+specification ..." (or the spec file is the only uncommitted file); spike 1 is walked: PASS (D-064).
+Already decided: D-059 (QuIXI as is), D-060 / D-062 (room page + service), D-063 (the cloud compiles dependency-free
+projects; CI is the gate), D-065 (target: a community is just an address; way C), D-066 (first cut: addresses
+visible, emoji reactions, kick, ban, channel management through an admin panel page; tips next), D-067 (batch 2
+specified; admins from the panel), D-068 (plan: batch 2 → batch 3 C# protocol library → spike in a second clone
+of the Spixi app → wiring in the Spixi project; work goes on before the freeze).
+BE asks deferred (D-042). No AI attribution (D-046). Work in the connected folders; git with --no-optional-locks;
+I commit and push.
 
 ## Outcome (O)
-For: me, then the first testers of the new Spixi app.
-After this session: the next batch is decided, specified and (after my "go") built.
-We know it worked when:
-  - CI is green on the first push of Spixi-Community (build, unit tests, contract test; Linux + Windows)
-  - the batch has an outcome with testable criteria and a DECISIONS row before any build
+For: the admins of an Ixian community, and the first testers.
+After this session: batch 2 is built and ready for my walk.
+We know it worked when (spec §0): O1 contract test with lost messages (member list, channel list, reactions) ·
+O2 a unit test per rule and a deliberate break per permission rule · O3 the spike-1 event log replays unchanged ·
+O4 the walk of spec §8 passes on two Spixi desktop accounts · O5 no address, nickname, text or channel name in a log line.
 
 ## Scope
-In: the interview for the next batch; then that batch.
-Candidates for the next batch (ask me "is this worth doing?" for each):
-  - FIRST (D-066, H rev 2 §3): community protocol v2 in the service (member address in the member record, emoji
-    reactions, kick, ban, channel create / rename / delete, the appProtocols answer) + the admin panel page.
-    It needs no change in the Spixi app. The app adapter (H §3, spike H §6) belongs to the Spixi project.
-  - access: the Community Mini App bundled in the new Spixi app + a "Join community" entry (Spixi project)
-  - notices: a normal chat message from the community contact when a member is mentioned or after N posts
-  - load: N simulated members against one QuIXI (contacts, sends per second) before more than 30 testers
-  - review: the adversarial review loop on the engine, the host and the Mini App before testers
-  - documents: new threat model, CLAUDE.md and roadmap for the new line; move the process to Spixi-Community
-  - room features after the first cut: tips (own review), pin, edit, mentions, roles beyond admin, hidden mode
-Out: any change to QuIXI, Ixian-Core or the wire protocol of Spixi; the old bot; PR A.
+In: Spixi-Community only — Community.Core, Community.Host, the room page, tests, docs/protocol.md (v2), README,
+community.example.json, a walk sheet for spec §8.
+Out: the Spixi app (its steps are in D-068); the C# protocol library (batch 3); the appProtocols answer;
+tips; pin; edit; files; hidden-address mode; push; any change to QuIXI, Ixian-Core or the Spixi wire protocol.
 
 ## Reverse interview (R)
-Before any build: read the code the scope touches, then ask me the questions you need, as clickable options,
-one round at a time. Do not start building until I say "go".
+The interview for this batch is done (D-066, D-067). Read the code, check the specification against it, and tell me
+what is wrong or unclear in it before you build. Ask only what the specification does not answer.
+Do not start building until I say "go".
 
 ## Grade (G)
-Design choices with real alternatives: three options, graded with docs/process.md. Code: CI gates, then the
-adversarial review loop until CLEAN before testers use it.
+Cloud checks as in spike 1 (D-063): Community.Core builds with 0 warnings, unit tests, contract test, the page in
+Chrome in both themes, each deliberate break of spec §7 turns its test red. Then the adversarial review loop
+(ask me before you start sub-agents). The real build and the walk are on my PC.
 
 ## Export (E)
-Handoff, status log, lessons, DECISIONS rows (from D-067), commit messages (no AI attribution), session-10 prompt.
+Handoff, status log, lessons, DECISIONS rows (from D-069), commit messages (no AI attribution), session-10 prompt
+(batch 3: Community.Client, D-068 step 2 — ask me first whether it is still worth doing).
+Open with me, not blocking: a GitHub repository for Spixi-Community (CI), the load test before more than 30 testers.
 ```
