@@ -80,7 +80,8 @@ old bot is deprecated and untouched until cutover; sections 1–5 above still de
 rewritten after the spike. Model (D-060): room = **Spixi Mini App + a service behind QuIXI** (REST + MQ). Research:
 `docs/research/G-quixi-way.md`. Old work is parked: PR A on the local branch `b1b/port`, never pushed (D-061).
 **Spike 1 is built** in the new repository `C:\Users\Damir\Claude\Projects\Spixi-Community` (D-062): engine,
-host, Mini App, contract test, scripts; cloud checks pass (D-063), **no CI run and no walk yet**, no review loop.
-NEXT (Damir): copy `ci\ci.yml`, first commit, `docs/spike-1-walk.md`. Then paste `docs/prompts/session-9.md`.
-Next free DECISIONS number: **D-064**.
+host, Mini App, contract test, scripts. **Spike 1 is walked: PASS, 15 of 15 rows** (D-064; round trip ≈ 70 ms; the
+community runs on its own ports 8011 / 1884). Not yet: CI (the repository is not on GitHub), a review loop, load,
+phones, notices. NEXT: choose the next batch with Damir (`docs/prompts/session-9.md`).
+Next free DECISIONS number: **D-065**.
 **NEXT SESSION: read `docs/handoff-2026-12-22-s8.md` FIRST.**

@@ -91,3 +91,6 @@ One entry per session, newest last. `CLAUDE.md` §6 only points at the latest ha
   37 unit tests, contract 112 checks, page render in both themes. Not yet: real MQTTnet compile, PowerShell
   scripts, CI, the walk. No adversarial review loop.
 - Lessons L37–L39. Next: Damir's first build and the walk (`docs/prompts/session-9.md`).
+- Walk of spike 1 the same day: **PASS, 15 of 15 rows** (D-064). Round trip 70–71 ms; 500 KB payload in 291 ms; store 1–6 ms.
+  Three setup faults found and fixed in the scripts (existing `QuIXI` folder, port 8001 in use, broker in WSL); the
+  community now runs on its own ports 8011 / 1884. Lessons L40, L41.

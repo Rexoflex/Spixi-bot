@@ -1,25 +1,24 @@
 # Session 9 prompt (paste as the first message)
 
 ```
-Read CLAUDE.md §6, then docs/handoff-2026-12-22-s8.md, then DECISIONS D-059–D-063, then in
+Read CLAUDE.md §6, then docs/handoff-2026-12-22-s8.md, then DECISIONS D-059–D-064, then in
 C:\Users\Damir\Claude\Projects\Spixi-Community: README.md, docs/protocol.md, docs/spike-1-walk.md.
 Precondition: Spixi-bot rework/bot is clean (session-8 documents committed); Spixi-Community has its first commit;
-my walk results of spike 1 are in this message or in docs/spike-1-walk.md.
+spike 1 is walked: PASS, 15 of 15 rows (D-064; Spixi-Community docs/spike-1-walk.md §E).
 Already decided: D-059 (community bot on QuIXI as is; additions only when absolutely necessary), D-060 (room =
 Mini App + service), D-061 (new repository; spike on my Windows PC), D-062 (spike 1 as built), D-063 (the cloud
-can compile dependency-free projects; CI is the gate). BE asks deferred (D-042). No AI attribution (D-046).
+can compile dependency-free projects; CI is the gate), D-064 (spike 1 passed; own ports 8011 / 1884). BE asks deferred (D-042). No AI attribution (D-046).
 Work in the connected folders; git with --no-optional-locks; I commit and push.
 
 ## Outcome (O)
 For: me, then the first testers of the new Spixi app.
-After this session: spike 1 has a recorded verdict, its failures are fixed, and the next batch is decided.
+After this session: the next batch is decided, specified and (after my "go") built.
 We know it worked when:
-  - every row of docs/spike-1-walk.md §B is P, or has a fix and a new walk
-  - the numbers are in a DECISIONS row: round trip (A and B), the probe line, store_ms / send_ms
-  - CI is green on the first push (build, unit tests, contract test; Linux + Windows)
+  - CI is green on the first push of Spixi-Community (build, unit tests, contract test; Linux + Windows)
+  - the batch has an outcome with testable criteria and a DECISIONS row before any build
 
 ## Scope
-In: fixes from the first real build and the walk; the walk record; the interview for the next batch.
+In: the interview for the next batch; then that batch.
 Candidates for the next batch (ask me "is this worth doing?" for each):
   - access: the Community Mini App bundled in the new Spixi app + a "Join community" entry (Spixi project)
   - notices: a normal chat message from the community contact when a member is mentioned or after N posts
@@ -38,5 +37,5 @@ Design choices with real alternatives: three options, graded with docs/process.m
 adversarial review loop until CLEAN before testers use it.
 
 ## Export (E)
-Handoff, status log, lessons, DECISIONS rows (from D-064), commit messages (no AI attribution), session-10 prompt.
+Handoff, status log, lessons, DECISIONS rows (from D-065), commit messages (no AI attribution), session-10 prompt.
 ```
