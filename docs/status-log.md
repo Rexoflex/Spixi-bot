@@ -78,3 +78,16 @@ One entry per session, newest last. `CLAUDE.md` §6 only points at the latest ha
   the working directory); app Preferences shared across data folders; testnet ports 16235/8601.
 - D-049–D-052; D-030 amended. Lessons L29–L33. No bot code changed. ⚠ A stray `.git/objects/maintenance.lock` was left
   in `../Ixian-Core` by a `git fetch --dry-run` (L29); Damir deletes it.
+
+## Session 8 · 2026-12-22 · new direction: community room on QuIXI as is; spike 1 built
+
+- Trigger: the lead said the QuIXI way is superior to the old bot. Fresh clones: no upstream commit since October.
+  First proposal (hub in the 1:1 chat) rejected by Damir. Research `docs/research/G-quixi-way.md`: the QuIXI way =
+  service on REST + MQ, Core privacy group, Mini Apps; nine gaps of a QuIXI-owned group with `file:line`.
+- Decisions: D-059 direction (QuIXI as is, build upwards, additions only when absolutely necessary), D-060 model
+  (room = Mini App + service), D-061 (old work parked on local `b1b/port`, new repository, spike on Damir's PC),
+  D-062 (spike 1 as built), D-063 (cloud compiles dependency-free .NET 10; amends D-019).
+- Built in `Spixi-Community` (41 files): engine, host, Mini App, contract test, scripts, walk sheet. Cloud checks:
+  37 unit tests, contract 112 checks, page render in both themes. Not yet: real MQTTnet compile, PowerShell
+  scripts, CI, the walk. No adversarial review loop.
+- Lessons L37–L39. Next: Damir's first build and the walk (`docs/prompts/session-9.md`).

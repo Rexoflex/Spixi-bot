@@ -46,7 +46,8 @@ win (skills, templates, lessons). Session prompts use `docs/templates/session-pr
 
 | Path | What |
 |---|---|
-| `SpixiBot/` | The bot (legacy .NET 8 code, `a5a3442`; B1b ports it to .NET 10, `docs/design/b1b-port.md`) |
+| `../Spixi-Community/` | **The new line (D-059–D-062):** community service + Mini App on an unmodified QuIXI. Own repository. |
+| `SpixiBot/` | The old bot (legacy .NET 8 code, `a5a3442`), deprecated, untouched until cutover. Its .NET 10 port (PR A) is parked on the local branch `b1b/port`. |
 | `../Ixian-Core/` | Shared Core, compiled in (`SpixiBot.sln`). Bot was built against Core `f6fb55b`; it does **not** compile against Core v0.9.8k/HEAD until B1b (port delta: `docs/design/b1b-port.md` §3). B1b pins Core in `core.pin` (D-051). |
 | `DECISIONS.md` | Decision log — read before changing anything |
 | `docs/process.md` | The workflow, gates and rubric |
@@ -66,16 +67,20 @@ win (skills, templates, lessons). Session prompts use `docs/templates/session-pr
 
 - The cloud workspace cannot reach nuget.org or dot.net (organization egress policy). **Compile and
   tests run in CI (GitHub Actions) or on Damir's machine.** Research and docs work in the cloud.
+- Since 2026-12-22 (D-063): the cloud has the .NET 10 SDK from the Ubuntu archive and can compile code with no
+  package reference; NuGet is still blocked. CI stays the gate.
 - Windows clone: `C:\Users\Damir\Claude\Projects\Spixi-bot`, Core beside it at `..\Ixian-Core`.
 - Git: `origin` = `Rexoflex/Spixi-Bot` (fork), `upstream` = `ixian-platform/Spixi-bot`. Work on
   `rework/bot`.
 
 ## 6 · Where we are now
 
-Session 6 (2026-10-01): **B1a closed** (D-050). **B1b planned and graded**: `docs/design/b1b-port.md` rev 4, review
-CLEAN after 3 rounds (`docs/reviews/session-6-brief.md` §5). Two PRs: PR A port to .NET 10 + Core tag v0.9.8k
-(`1ff5435`, `core.pin`), serial s2data queue, payment stub, suite on the ported bot (Linux + Windows), wire diff vs
-legacy; PR B cleanup + nightly Core HEAD (D-049–D-052). First hands-on test: testnet, Linux VPS, two Windows desktop
-app instances, after PR B (D-052). No bot code changed yet. CI suite: 14 cases, 12 self-tests. Next free DECISIONS
-number: **D-053**.
-**NEXT SESSION: read `docs/handoff-2026-10-01-s6.md` FIRST, then paste `docs/prompts/session-7.md`.**
+Session 8 (2026-12-22): **new direction** (D-059): a community room on an **unmodified QuIXI**, built upwards; the
+old bot is deprecated and untouched until cutover; sections 1–5 above still describe the old-bot rework and are
+rewritten after the spike. Model (D-060): room = **Spixi Mini App + a service behind QuIXI** (REST + MQ). Research:
+`docs/research/G-quixi-way.md`. Old work is parked: PR A on the local branch `b1b/port`, never pushed (D-061).
+**Spike 1 is built** in the new repository `C:\Users\Damir\Claude\Projects\Spixi-Community` (D-062): engine,
+host, Mini App, contract test, scripts; cloud checks pass (D-063), **no CI run and no walk yet**, no review loop.
+NEXT (Damir): copy `ci\ci.yml`, first commit, `docs/spike-1-walk.md`. Then paste `docs/prompts/session-9.md`.
+Next free DECISIONS number: **D-064**.
+**NEXT SESSION: read `docs/handoff-2026-12-22-s8.md` FIRST.**
