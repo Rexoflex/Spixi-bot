@@ -15,3 +15,15 @@ Core line numbers refer to HEAD `1ff5435` unless marked `f6fb55b`.
 
 Rule going forward (process §Definition of ready): a research claim that a DECISIONS row relies on is re-read at
 source by someone other than its author.
+
+## Session 7 — QuIXI re-check (`F-quixi-recheck.md`)
+
+| Where | Claim | Correction |
+|---|---|---|
+| C §0, §1, §7; session-7 replies | QuIXI cannot be reached by apps (no inbound port). | Wrong. Apps reach QuIXI through the S2 relay it advertises in its presence, like any Spixi user. True part: QuIXI has no listener, so it cannot be a **bot host** (bot→member relaying needs a direct connection, C11). |
+| C §1 | All QuIXI REST endpoints are GET. | Wrong. Any HTTP method; JSON-RPC body accepted (`GenericAPIServer.cs:226-283`). |
+| C §2 | Clients must connect directly to the bot. | Overstated. Member→bot works through relays; bot→member relayed channel traffic needs the direct connection (message format, recipient = bot). |
+| C §2 | Core rejects member→bot traffic. | Narrower: only from a known non-bot contact; in QuIXI that is every joined member. |
+| C §0 | QuIXI cannot host a group. | True for hosting; QuIXI can be a P2P group member. |
+
+Lesson L36: a "cannot reach" claim must name the layer (transport, protocol, app rule) it comes from.

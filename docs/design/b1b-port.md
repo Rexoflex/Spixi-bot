@@ -1,9 +1,10 @@
 # B1b · Port to .NET 10 + Core v0.9.8k — plan and grading
 
 Session 6, 2026-10-01. Batch B1b (`docs/roadmap.md`). Decisions: D-049 (shape), D-050 (wire diff, B1a closed),
-D-051 (Core pin file, nightly), D-052 (first hands-on test). **Revision 3** (after review rounds 1–2,
-`docs/reviews/session-6-round-1.md`, `-round-2.md`). Status: plan 🟡 until the review verdict (§12) is CLEAN; no code is written in
-session 6.
+D-051 (Core pin file, nightly), D-052 (first hands-on test); session 7: D-053–D-056. **Revision 5** (session 7:
+PR A built, pre-push review CLEAN after 3 rounds; "as built" rows marked *s7*; CI results go into §4 and §7 after the
+runs). Rev 4 = the plan review CLEAN in session 6 (`docs/reviews/session-6-brief.md` §5). Owner contract:
+`docs/design/b1b-pr-a-contract.md`.
 
 Notation: bot = the legacy working tree (`a5a3442` code, HEAD `c44651c`); **f6** = Core `f6fb55b` (tag `v0.9.7a`,
 version string xcore-0.9.7a, the legacy build pin); **k** = Core tag **`v0.9.8k` = `1ff5435`** (the B1b pin, D-051).
@@ -110,9 +111,9 @@ Disposition: **A** = fixed in PR A · **L** = listed and accepted · **P** = PR 
 | H6 | `BotInfo.getBytes` always writes `randomId` + `hide` | `BotInfo.cs:95-96` | readers: k reads them; f6 … v0.9.8e ignore; matches D-048 | **L** (wire diff); keep `hide=false` while `randomId` is null (k derives sender addresses from `randomId` when hide is true, `CoreStreamProcessor.cs:342-365`, **H**) |
 | H7 | `BotUsers` file version 1 (+ reserved bool) | `Streaming/Bot/Users/BotUsers.cs:65-67,121-125` | rollback: the legacy bot misreads a v1 `contacts.dat` | **L** (one-way; new address, D-034; D4 notes it) |
 | H8 | `BotUsers.setPubKey(limit:true)` over 500 removes the **just-added** user | `BotUsers.cs:204` | none (the bot passes `false`) | **L** |
-| H9 | TIV header store in RocksDB; an empty store gives a stub header `{blockNum = start height}`, so `getLastBlock()` is non-null from `tiv.start` on | `TransactionInclusion.cs:143-159` | none new: f6 also set a stub header at the start height once the TIV thread ran (f6 `TransactionInclusion.cs` ~`:133-140`, read by `Node.cs:468-471`); k sets it synchronously in `start` | **A**: start TIV before `NetworkServer.beginNetworkOperations()` (`Node.cs:267` vs `:291`), because `InventoryCacheClient.handleBlock` → `tiv.requestNewBlockHeaders` dereferences `lastBlockHeader!` (`:1086`), null before start. Sync vs async stub is **L** |
+| H9 | TIV header store in RocksDB; an empty store gives a stub header `{blockNum = start height}`, so `getLastBlock()` is non-null from `tiv.start` on | `TransactionInclusion.cs:143-159` | **clients** (*s7*, review A-2): k accepts a client hello as soon as `tiv.start` sets the stub (the check is only `getLastBlock() == null`, `CoreNetworkProtocol.cs:536-541`), so the ported bot answers hellos before it holds a real header; the legacy bot said "bye: not ready" until a real header (D-044). The D-044 guard still holds: it reads the API `blockheight`, which stays 0 until a real header (verified by owner 1 and review A) | **A**: start TIV before `NetworkServer.beginNetworkOperations()` (`Node.cs:267` vs `:291`), because `InventoryCacheClient.handleBlock` → `tiv.requestNewBlockHeaders` dereferences `lastBlockHeader!` (`:1086`), null before start. Sync vs async stub is **L** |
 | H10 | `subscribeToEvents` no longer pushes tx/balance events | `CoreNetworkProtocol.cs:1312`, `Network/NetworkEvents.cs:24-28` | only paid groups | **L** (payments stubbed) |
-| H11 | `readProtocolMessage` drops everything while status is stopping/stopped | `CoreNetworkProtocol.cs:110-114` | messages during shutdown are lost — only on the API `/shutdown` path: the bot's own stop (Ctrl-C, ESC, stdin close; `requestShutdown`, C13) never sets the status (only `IxianHandler.shutdown()` does, `IxianNode.cs:293,304`) | **L**; the bot queue is stopped explicitly in `Node.stop` (§5 A2) |
+| H11 | `readProtocolMessage` drops everything while status is stopping/stopped | `CoreNetworkProtocol.cs:110-114` | messages during shutdown are lost — only on the API `/shutdown` path: the bot's own stop (Ctrl-C/SIGINT, ESC; `requestShutdown`, C13; *s7*: stdin is never read when redirected, `Program.cs:252`, so closing it does not stop the bot) never sets the status (only `IxianHandler.shutdown()` does, `IxianNode.cs:293,304`) | **L**; the bot queue is stopped explicitly in `Node.stop` (§5 A2) |
 | H12 | `GenericAPIServer.start()` throws when the listener cannot start (was: log + forceShutdown) | `API/GenericAPIServer.cs:168-186` | operator: busy port → unhandled exception at start | **P4** |
 | H13 | API errors return HTTP 500 | `GenericAPIServer.cs:760` | admin page: `sb_saveAvatar` has no response → 500 → avatar does not refresh | **P4** |
 | H14 | New default API methods reachable through the bot API (`resumenetworkoperations`, `getactivity`, `extendAddress`, `resolveExtendedAddress`, `getBlockHeader`, `pendingTransactionSendResponse`) | `GenericAPIServer.cs:309-594` | threat model | **A** (docs): introduced-vs-inherited sweep (§11.2); allow-list fix in roadmap B6 if the sweep says "inherited class" |
@@ -123,6 +124,13 @@ Disposition: **A** = fixed in PR A · **L** = listed and accepted · **P** = PR 
 | H19 | `handleInventory2` dereferences `pii.processed` without a null check; k `InventoryCache.add` returns null for a disabled type, and the k client cache disables `blockSignature2` | `NetworkProtocol.cs:415,429`; `Inventory/InventoryCacheClient.cs:25` | an NRE aborts the rest of the batch (keep-alive and tx fetches, `:477-479`) | **A**: `if (pii == null) continue;` (as redesign `NetworkProtocol.cs:707-711`) |
 | H20 | `CoreConfig.maxInventoryItems` 500 → 10,000 | `Meta/CoreConfig.cs:185` | none in tests | **L** |
 | H21 | k TIV rebroadcasts every pending transaction every 60 s, incoming ones included (no `outgoing` check) | `TransactionInclusion.cs:1094-1157`, `PendingTransactions.cs:29,45-56` | network only: the bot's own incoming payments (none in practice, payments stubbed) | **L** |
+| H22 | *s7* (review A-1): the bot `Interrupt()`s its maintenance and push threads in `Node.stop`/`PushNotifications.stop` while they sleep with no handler → unhandled `ThreadInterruptedException` → the **legacy bot crashed on every clean stop** (hidden: the harness kills the bot; no stop smoke before) | bot `Node.cs` performMaintenance, `PushNotifications.cs` loop; Core k handler only logs, Windows-only (`Utils/ConsoleHelpers.cs:32-50`) | operator: exit code, missing "Spixi Bot stopped." | **A**: both loops catch the interrupt; the push loop's inner catches rethrow it; `Node.running = false` before the interrupt. With D-054 the stop line prints; Linux stop smoke proves it |
+| H23 | *s7* (D-054): "Spixi Bot stopped." was never printed (`Node.stop` sets `Program.noStart`) | `Program.cs:299`, `Node.cs:344` (legacy) | operator console | **A** (visible change: the line now prints) |
+| H24 | *s7* (review B-2): `Node.update()` `balances.Values.First()` throws once per second on a new wallet (the new-wallet path never fills `balances`); balance request and the "stalled" check never run | `Node.cs` update (legacy same) | `ixian.log` noise in harness artifacts | **L**; fix in PR B (enabling the stalled check changes behaviour) |
+| H25 | *s7* (review R2-1): `RocksDBStorage.stopStorage()` returns before its `async void` insert loop ends; inserts queued at stop can throw after the DBs close | Core k `Storage/IStorage.cs:81,114,193` | operator: rare crash at stop during header sync | **L**; Core item for BE (with the batch, D-042) |
+| H26 | *s7* (review A-6): `blockHeaders4`/`pitData2` accepted from any endpoint, members included (legacy same; the redesign checks the sender type) | `NetworkProtocol.cs` | network | **later** (roadmap B4–B6) |
+| H27 | *s7*: legacy keepAlive v1 handling kept beside keepAlive2; v1 items are requested as keepAlive2 and flagged only under the v2 hash, leftovers expire after 2 retries (review A-5) | `NetworkProtocol.cs` (owner 2) | none | **L**; P1 may drop v1 |
+| H28 | *s7*: `MACCATALYST` define removed in PR A (moved from P1): with it, Core k `Utils/MemoryInfoProvider.cs` imports `Foundation` and a macOS build fails; BouncyCastle 2.6.2 → 2.7.0 (Core k's own pin, `097341a`) | `SpixiBot.csproj` | build on macOS | **A** |
 
 ### 3.3 Linux start (D-043 consequence) → PR A
 
@@ -197,7 +205,7 @@ each needle (and the `delete-sign` scope) still matches exactly once.
 | `wire-diff` | Linux | — | compares the `wire` events of `legacy normal` and `harness normal (Windows)` | yes (shape diff); warnings for one-sided rows |
 | `dependency-review` | Linux | — | `actions/dependency-review-action` (new packages: Mono.Nat, RocksDB); `if: github.event_name == 'pull_request'` (the workflow also runs on push to `rework/bot`, where the action fails) | yes on high |
 
-18 jobs (+1 dependency review); 15 on Linux. **Legacy source:** the `legacy normal` job checks out the bot at the
+*As built (s7):* 20 jobs = `port-build` ×2, `harness` ×14 (Linux normal + 12 self-tests, Windows normal), `legacy-normal`, `wire-diff`, `dependency-review` (PR only), `stryker` (non-blocking, D-053); 16 on Linux. Plus the Linux SIGINT stop smoke inside `port-build` (D-054). *Plan text:* 18 jobs (+1 dependency review); 15 on Linux. **Legacy source:** the `legacy normal` job checks out the bot at the
 pinned pre-port commit `c44651c` into `legacy/Spixi-Bot` with Core f6 at `legacy/Ixian-Core` (the csproj imports
 `..\..\Ixian-Core`), and takes SimClient and the harness from the PR head (so it has the `wire` event). The ported
 jobs keep two Core checkouts (`Ixian-Core` from `core.pin` for the bot, `Ixian-Core-k` from `CORE_CLIENT_SHA` for
@@ -347,4 +355,7 @@ rule); needle drift → §6.3 rule + pre-push check; the legacy job lives only i
 ## 12 · Review
 
 Session 6: plan review against Core k and the bot source, loop until CLEAN. Brief and verdict:
-`docs/reviews/session-6-brief.md`; rounds `docs/reviews/session-6-round-*.md`. Verdict: *pending*.
+`docs/reviews/session-6-brief.md`; rounds `docs/reviews/session-6-round-*.md`. Verdict: **CLEAN after 3 rounds** (rev 4).
+
+Session 7 (PR A code, before the first push, L22): brief `docs/reviews/session-7-brief.md`, rounds
+`docs/reviews/session-7-round-*.md`. Verdict: **CLEAN after 3 rounds** (r1 1 MAJOR · r2 0 · r3 0); see the brief §5.
