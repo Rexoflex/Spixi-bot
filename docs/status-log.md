@@ -125,3 +125,13 @@ One entry per session, newest last. `CLAUDE.md` §6 only points at the latest ha
 - Written: the brief `spike-app.md`, the prompt `spike-app-prompt.md` (both in `Spixi-Community/docs/`), `docs/prompts/session-11.md`.
 - Review of the brief (Damir: yes): three fresh read-only readers (Core, app, protocol and procedure), 4 / 6 / 7 findings marked MAJOR, some of them the
   same. Brief corrected. The corrections had no fresh reader. L52, L53.
+
+## Session 11 · 2026-12-23 · C1; batch 3 specified and built
+
+- The spike result read and checked against its raw files: C1 (D-075, Damir left the decision to the thread).
+- Specification of batch 3 written; Damir: "Go, with both additions" (D-076).
+- Built in `Spixi-Community`: `src/Community.Client`, its tests with a random simulation, `sync since` / `windows: false` / `leave` in the service, protocol text, CI step (D-077).
+- The simulation found three faults; one more was found while they were traced. L54–L56.
+- First version on the PC: real xUnit 132 and 60 green, the room works on two PCs with the present event log.
+- Adversarial review (Damir: yes): three rounds, five fresh readers, 5 / 1 / 0 major, **CLEAN** (`docs/reviews/session-11-verdict.md`). Protocol and library changed (D-078). Service tests 132 → 139, client tests 60 → 90, breaks 33 → 65. L57–L59.
+- Not done: the real xUnit on the corrected code, CI.

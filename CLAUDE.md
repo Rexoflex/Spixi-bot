@@ -91,6 +91,7 @@ walk sheet `Spixi-Community/docs/batch-2-walk.md`.
 `Spixi-Community/docs/spike-app.md`, prompt `spike-app-prompt.md` beside it; it runs in the Spixi project, throw-away code) → batch 3 (C# protocol
 library, in the shape that the spike shows; not needed with C2) → wiring as a Spixi-project item (lead approves) → server, load test, CI. Work goes on
 before the freeze; a merge into the release client is decided after the spike.
-NEXT: the spike (paste `Spixi-Community/docs/spike-app-prompt.md` in the main chat of the Spixi project). After its result: `docs/prompts/session-11.md`.
-Next free DECISIONS number: **D-075**.
-**NEXT SESSION: read `docs/handoff-2026-12-22-s10.md` FIRST.**
+**The spike is walked: rows 1–10 pass → C1 (D-075).** **Batch 3 is built and reviewed (CLEAN after round 3; D-076 – D-078)**: `Community.Client`,
+specification and as-built list `Spixi-Community/docs/spec-batch-3.md`. NEXT: the real xUnit on the PC and the commit, then the wiring brief (`docs/prompts/session-12.md`).
+Next free DECISIONS number: **D-079**.
+**NEXT SESSION: read `docs/handoff-2026-12-23-s11.md` FIRST.**
