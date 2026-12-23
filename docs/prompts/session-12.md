@@ -1,12 +1,12 @@
 # Session 12 prompt (paste as the first message)
 
-Use it after batch 3 is committed, the real xUnit is green on the PC with the corrected code.
+Use it after batch 4 is committed and its check on the PC passed.
 
 ```
-Read CLAUDE.md §6, then docs/handoff-2026-12-23-s11.md, then DECISIONS D-065, D-066, D-068, D-075 – D-078, then in
-C:\Users\Damir\Claude\Projects\Spixi-Community: docs/spec-batch-3.md (§§ 4, 10, 11, 12), src/Community.Client/Interfaces.cs,
+Read CLAUDE.md §6, then docs/handoff-2026-12-23-s11.md, then DECISIONS D-065, D-066, D-068, D-075 – D-079, then in
+C:\Users\Damir\Claude\Projects\Spixi-Community: docs/spec-batch-3.md (§§ 4, 10, 11, 12), docs/spec-batch-4.md, src/Community.Client/Interfaces.cs,
 docs/spike-app-result.md, docs/spike-app.md (§§ 3, 7).
-Precondition: both repositories are clean; `dotnet test` was green on the PC (139 and 90).
+Precondition: both repositories are clean; `dotnet test` was green on the PC (148 and 90).
 BE asks deferred (D-042). No AI attribution (D-046). Work in the connected folders; git with --no-optional-locks;
 I commit and push.
 

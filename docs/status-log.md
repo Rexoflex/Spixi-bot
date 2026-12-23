@@ -134,4 +134,5 @@ One entry per session, newest last. `CLAUDE.md` §6 only points at the latest ha
 - The simulation found three faults; one more was found while they were traced. L54–L56.
 - First version on the PC: real xUnit 132 and 60 green, the room works on two PCs with the present event log.
 - Adversarial review (Damir: yes): three rounds, five fresh readers, 5 / 1 / 0 major, **CLEAN** (`docs/reviews/session-11-verdict.md`). Protocol and library changed (D-078). Service tests 132 → 139, client tests 60 → 90, breaks 33 → 65. L57–L59.
-- Not done: the real xUnit on the corrected code, CI.
+- The corrected code on the PC: tests green, room check done, committed (Damir). Not done: CI.
+- Batch 4 (D-079; Damir: "Go: specify and build it"): the admin role stays with the address; list, history, give and take by address; correction of the room page. Service tests 139 → 148, contract checks 1,226 → 1,334, 30 new breaks. Not reviewed; not yet run on the PC.

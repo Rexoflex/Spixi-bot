@@ -92,6 +92,6 @@ walk sheet `Spixi-Community/docs/batch-2-walk.md`.
 library, in the shape that the spike shows; not needed with C2) → wiring as a Spixi-project item (lead approves) → server, load test, CI. Work goes on
 before the freeze; a merge into the release client is decided after the spike.
 **The spike is walked: rows 1–10 pass → C1 (D-075).** **Batch 3 is built and reviewed (CLEAN after round 3; D-076 – D-078)**: `Community.Client`,
-specification and as-built list `Spixi-Community/docs/spec-batch-3.md`. NEXT: the real xUnit on the PC and the commit, then the wiring brief (`docs/prompts/session-12.md`).
-Next free DECISIONS number: **D-079**.
+specification and as-built list `Spixi-Community/docs/spec-batch-3.md`. Tested on the PC and committed (`30271c6`). **Batch 4 is built** (D-079: the admin role belongs to the address, admin list for the owner, room page 0.3.0; `Spixi-Community/docs/spec-batch-4.md`): files on the PC, no review, build and check on the PC open. NEXT: that check, then the wiring brief (`docs/prompts/session-12.md`).
+Next free DECISIONS number: **D-080**.
 **NEXT SESSION: read `docs/handoff-2026-12-23-s11.md` FIRST.**
