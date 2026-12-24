@@ -64,3 +64,5 @@ Source numbers are Spixi DECISIONS rows unless marked `D-`.
 | L57 | An answer must name its question, not only its content. Two starts of a client ask the same thing, and the slow answer to the first one fits the second. A random mark per series costs nothing. | session 11, review round 1 |
 | L58 | A contract sentence is code: the model app of a test must do what the text says, word for word, also where the text is wrong. Three major findings were in sentences, and the friendly model app hid them. | session 11, review rounds 1 and 2 |
 | L59 | A message that takes something away (`leave`, `bye`) needs a number, because its late copy arrives after the return. | session 11, review round 1 |
+| L60 | A limit must hang on what we did (the time of the last request), not on what the other side seems to say. The answer of an app can come by itself, and it opened the limit again. | session 11, review of batch 5 |
+| L61 | A button with two clicks must keep what the first click said. Put the target in its key; else a new list between the clicks turns the action around. A held Enter key is also two clicks. | session 11, review of batch 5 |
