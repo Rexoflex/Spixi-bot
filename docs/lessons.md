@@ -72,3 +72,8 @@ Source numbers are Spixi DECISIONS rows unless marked `D-`.
 | L65 | Run deliberate breaks only on a green base. A red base makes each break look found. | session 12 |
 | L66 | A default must be the safe side: no state is not a "yes" of the user. | session 12, D-098 |
 | L67 | Compare the work with the newest version of the brief before the review starts, not after it. | session 12 |
+| L68 | A step for a person must hold each condition of the specification. The specification said "after an app start", the message to Damir said only "open the chat", and a good function looked broken. | session 12, check of batch A |
+| L69 | A thing that ends by a time in the configuration must have this time in the event log. Else a change of the configuration brings back what was gone, and the first correction (the time in each line) still missed "shorter, then longer". | session 13, review of batch 6a |
+| L70 | The work for one line of the event log must not grow with what is open. The lines stay for ever, so a slow start stays for ever too. Measure a start with many lines of each new kind. | session 13, review round 1 |
+| L71 | A test that first asks "how many are there?" can hide a fault: the question cleaned up what the next step had to clean up. Do the step itself first. | session 13, review round 1 |
+| L72 | The builder breaks what the builder thought of. The 37 breaks of the builder were all found; the 20 breaks of a reader who chose from the plan all stayed green. Let the reader choose breaks in each review. | session 13, review round 1 |

@@ -146,4 +146,11 @@ One entry per session, newest last. `CLAUDE.md` §6 only points at the latest ha
 - Review: eight rounds with fresh readers, major findings 0 / 0 / 0 / 1 / 0 / 0 / 0 / 0, **CLEAN** (`docs/reviews/session-12-verdict-batch-a.md`). The major one was in a correction of round 3. L62–L67.
 - Service tests 168 → 197, client tests 92 → 141, contract checks 1,557 → 1,585, 154 deliberate breaks (153 red, 1 without effect).
 - Recorded for other threads: D-099 – D-101; D-088, D-091, D-092, D-095, D-096 follow revision 16 of the wiring brief.
-- Not done: the check on the PC, CI.
+- On the PC (2026-12-24, Damir): client tests 141 green (the number of the service tests was not reported), a post works, plain address in the start line, `protocol answer sent` with a real Spixi. Committed `265214b`. L68. Not done: CI.
+
+## Session 13 — 2026-12-24 — batch 6a: reports, announcement channel, delete all messages
+
+- Damir: "go" for batch 6a (D-102), tests in the cloud too (D-104). Built in `Spixi-Community`: service, library, room page 0.5.0, protocol text (D-103).
+- 236 service tests, 152 client tests, 2,005 contract checks; 70 deliberate breaks; the page looked at in a browser with the real engine; speed measured.
+- Review: 3 rounds, CLEAN. Round 1 found a slow start after many reports, and tests that did not see 20 breaks.
+- Next: check and walk on the PC, commits; batch 6b after the load test and a "go". Lessons L69 – L72. Prompt: `docs/prompts/session-14.md`.
