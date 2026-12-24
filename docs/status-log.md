@@ -136,5 +136,14 @@ One entry per session, newest last. `CLAUDE.md` §6 only points at the latest ha
 - Adversarial review (Damir: yes): three rounds, five fresh readers, 5 / 1 / 0 major, **CLEAN** (`docs/reviews/session-11-verdict.md`). Protocol and library changed (D-078). Service tests 132 → 139, client tests 60 → 90, breaks 33 → 65. L57–L59.
 - The corrected code on the PC: tests green, room check done, committed (Damir). Not done: CI.
 - Batch 4 (D-079; Damir: "Go: specify and build it"): the admin role stays with the address; list, history, give and take by address; correction of the room page. Service tests 139 → 148, contract checks 1,226 → 1,334, 30 new breaks. On the PC: tests and the four checks passed, committed `755e8cd` (Damir).
-- Batch 5 (D-080; Damir: "Go: specify and build it"): superadmin role, invitations by address, "only invited persons can join". Service tests 148 → 168, client tests 90 → 92, contract checks 1,334 → 1,557, 68 new breaks. Review of batches 4 and 5 together: two rounds, three fresh readers, 1 / 0 major, **CLEAN**. L60, L61. Not done: the check on the PC, CI.
+- Batch 5 (D-080; Damir: "Go: specify and build it"): superadmin role, invitations by address, "only invited persons can join". Service tests 148 → 168, client tests 90 → 92, contract checks 1,334 → 1,557, 68 new breaks. Review of batches 4 and 5 together: two rounds, three fresh readers, 1 / 0 major, **CLEAN**. L60, L61. On the PC (2026-12-24): tests green, all checks passed, two real invitations accepted, committed `3039d0f` (Damir). Not done: CI.
 - 2026-12-24, decisions from other threads recorded: D-081 (a review for each batch), D-082 – D-084 (versions, batch 6, tips), D-085 – D-096 (the wiring of the app). No code.
+
+## Session 12 · 2026-12-24 · batch A, the base for the Spixi app
+
+- First question of the prompt answered: batch A before batch 6 (Damir: "Go: base for the app (batch A)").
+- Built in `Spixi-Community` (D-098): protocol answer, control panel calls, a `hello` that does not join, a clear leave, the mark of a tip. Compared with revision 16 of the wiring brief; the rule "only a yes joins" was added for it.
+- Review: eight rounds with fresh readers, major findings 0 / 0 / 0 / 1 / 0 / 0 / 0 / 0, **CLEAN** (`docs/reviews/session-12-verdict-batch-a.md`). The major one was in a correction of round 3. L62–L67.
+- Service tests 168 → 197, client tests 92 → 141, contract checks 1,557 → 1,585, 154 deliberate breaks (153 red, 1 without effect).
+- Recorded for other threads: D-099 – D-101; D-088, D-091, D-092, D-095, D-096 follow revision 16 of the wiring brief.
+- Not done: the check on the PC, CI.

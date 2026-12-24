@@ -66,3 +66,9 @@ Source numbers are Spixi DECISIONS rows unless marked `D-`.
 | L59 | A message that takes something away (`leave`, `bye`) needs a number, because its late copy arrives after the return. | session 11, review round 1 |
 | L60 | A limit must hang on what we did (the time of the last request), not on what the other side seems to say. The answer of an app can come by itself, and it opened the limit again. | session 11, review of batch 5 |
 | L61 | A button with two clicks must keep what the first click said. Put the target in its key; else a new list between the clicks turns the action around. A held Enter key is also two clicks. | session 11, review of batch 5 |
+| L62 | The same point was corrected in four review rounds, and the third correction had a real fault. When a point comes back twice, change the design, not the line. | session 12, review of batch A |
+| L63 | A state machine (join, leave, kick) needs its own random test in the first round. It found an order of messages that eight readers did not name. | session 12 |
+| L64 | A random check with wide exceptions proves nothing. Write each exception as narrow as the reason for it, and trace each red run to its cause. | session 12 |
+| L65 | Run deliberate breaks only on a green base. A red base makes each break look found. | session 12 |
+| L66 | A default must be the safe side: no state is not a "yes" of the user. | session 12, D-098 |
+| L67 | Compare the work with the newest version of the brief before the review starts, not after it. | session 12 |

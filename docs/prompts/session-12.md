@@ -1,9 +1,9 @@
 # Session 12 prompt (paste as the first message)
 
-Use it after batch 5 is committed and its check on the PC passed.
+Batch 5 is committed and its check on the PC passed.
 
 ```
-Read CLAUDE.md §6, then docs/handoff-2026-12-23-s11.md, then DECISIONS D-065, D-066, D-068, D-075 – D-096, then in
+Read CLAUDE.md §6, then docs/handoff-2026-12-23-s11.md, then DECISIONS D-065, D-066, D-068, D-075 – D-097, then in
 C:\Users\Damir\Claude\Projects\Spixi-Community: docs/protocol.md, docs/spec-batch-5.md, src/Community.Client/Interfaces.cs.
 In the project files: app-wiring/wiring-brief.md (§§ 6, 8.3, 9, 9.1), feature-plan/spec-batch-6.md, feature-plan/version-1.1.md.
 Precondition: both repositories are clean; `dotnet test` was green on the PC (168 and 92).
