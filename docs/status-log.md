@@ -153,4 +153,13 @@ One entry per session, newest last. `CLAUDE.md` §6 only points at the latest ha
 - Damir: "go" for batch 6a (D-102), tests in the cloud too (D-104). Built in `Spixi-Community`: service, library, room page 0.5.0, protocol text (D-103).
 - 236 service tests, 152 client tests, 2,005 contract checks; 70 deliberate breaks; the page looked at in a browser with the real engine; speed measured.
 - Review: 3 rounds, CLEAN. Round 1 found a slow start after many reports, and tests that did not see 20 breaks.
-- Next: check and walk on the PC, commits; batch 6b after the load test and a "go". Lessons L69 – L72. Prompt: `docs/prompts/session-14.md`.
+- Tested and checked on the PC by Damir, committed (`f9ea1d7`).
+- Next: the small change of the two clients (post for about 90 s, first `hello` again after 1 s); batch 6b after the load test and a "go". Lessons L69 – L72. Prompt: `docs/prompts/session-14.md`.
+
+## Session 13, second part — 2026-12-25 (night) — client change, batch 6b
+
+- The pilot of the load test passed.
+- Client change (D-105): a post is tried for 90 s, in order; page 0.5.1; review CLEAN after round 4. Committed (`dac4723`).
+- Batch 6b (D-106): limits, protected names, closed reports, page 0.6.0. 303 service tests, 174 client tests, about 3,419 contract checks, 201 deliberate breaks. Review: 9 rounds with fresh Opus readers, CLEAN; 5 large findings.
+- Recorded: Damir's answers for batches 7 and 8 and for the app wiring (D-107 – D-110). Lessons L73 – L76.
+- Next: Damir tests and commits 6b; then batches 7 and 8 from their threads. Prompt: `docs/prompts/session-14.md`.
