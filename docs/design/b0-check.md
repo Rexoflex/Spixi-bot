@@ -1,7 +1,7 @@
 # B0 · Old bot — operator check (no code)
 
 Session 2, 2026-10-01. **D-041 replaces the code hotfix** (D-029, D-035–D-037, D-040 are superseded). Reason
-(Damir): the old bot is little used and is switched off 2 weeks after the new bot launches, so a code hotfix is
+(Damir): the old bot is little used and is switched off some weeks after the new community opens (D-117), so a code hotfix is
 wasted effort. Revision 2 after review round 1 (`docs/reviews/session-2-round-1.md`).
 
 ## 1 · Why the check is still needed
@@ -35,12 +35,17 @@ API port: 8501 (testnet 8601) unless `apiPort` or `-a` says otherwise (`Meta/Con
 
 ## 3 · Cutover and shutdown (no code)
 
-1. On cutover day an admin posts a normal chat message in the old channel: "We moved — join the new channel:
-   <new address / QR / deep link when it exists>". The old bot keeps relaying normally; there is no read-only mode.
-2. The old bot keeps running for **2 weeks** (D-038), so members who open the app late still see the message.
-3. Then the operator stops it and keeps its data directory as a read-only backup (optional history import, D4).
+Changed by D-117, 2026-12-26. The full steps are in the plan for the move (project files, `feature-plan/move-plan.md` §5).
 
-## 4 · Accepted risk until shutdown (~10 weeks)
+1. On the day of the first store release an admin posts a normal chat message in the old channel: the community has a new
+   home, update Spixi and tap "Join". **The message contains no address**; it names the website and the button in the app.
+   The old bot keeps relaying normally; there is no read-only mode. One day later the old room is renamed ("MOVED").
+2. The old bot stops when all three are true: two weeks after the message; the app with the room was in every supported
+   store for four weeks; fewer than 5 new addresses came in the last 7 days.
+3. 30 days after the stop, the bot and all its data and backups are deleted. Only the empty wallet stays, in one encrypted
+   copy without a server. There is no import of the old messages (D-116).
+
+## 4 · Accepted risk until shutdown (accepted for ~10 weeks; that time is over, so do §2 now, D-117)
 
 Not fixed on the old bot (D-041; threat model §5):
 
@@ -53,5 +58,5 @@ Not fixed on the old bot (D-041; threat model §5):
 | Local code on the server can still use the API with the login (shutdown, sign, spend small change); the login sits in `ixian.cfg` (mode 600) | `GenericAPIServer.cs`; `Config.cs:185` |
 | The admin page's stored XSS (T3) — controlled only by step 3's rule | `settings.js:151` |
 
-Trigger to reopen: any impersonation report in the community channel → revisit D-035 (signature checks, ~2 days).
+A false "we moved" message or another impersonation: an admin deletes the message. If it happens again, the old bot stops early (D-117; before: revisit D-035).
 Moderating in that case uses `sb_banUser`/`sb_kickUser` via `curl`, never the web page.

@@ -1,7 +1,8 @@
 # Session 14 prompt (paste as the first message)
 
 This replaces the first version of this prompt: batch 6b was built in session 13 already, and batch 7 is done too (`a438875`).
-Batch 8 is committed (`61f2d4b`). Before: batch 8b is in the folder or committed.
+Batch 8 is committed (`61f2d4b`).
+**Done on 2026-12-26:** batch 8b (`0de5822`) and batch 7b (`2b7ee22`) are committed. Use `session-15.md`.
 
 ```
 Read CLAUDE.md §6, then docs/handoff-2026-12-25-s13.md, then DECISIONS D-103 – D-114, then in

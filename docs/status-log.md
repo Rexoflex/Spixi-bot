@@ -175,6 +175,14 @@ One entry per session, newest last. `CLAUDE.md` §6 only points at the latest ha
 ## Session 14, second part — 2026-12-25 — batches 8 and 8b
 
 - Batch 8 (D-108), page 0.8.0: settings in the room, edit, one pin for each channel, quotes. 437 service tests, 213 client tests, about 3,728 contract checks. Review: 9 rounds, CLEAN. Tested and walked on the PC by Damir, committed (`61f2d4b`).
-- Batch 8b (D-110, D-114), page 0.8.1: the library loads the member list only when it changed; the pinned message has a sign; an "About" text for every member. 442 service tests, 221 client tests, about 3,787 contract checks, 676 page checks, 61 deliberate breaks. Review: specification and 4 rounds on the code, CLEAN; 1 large finding in the code. The test on the PC is open.
+- Batch 8b (D-110, D-114), page 0.8.1: the library loads the member list only when it changed; the pinned message has a sign; an "About" text for every member. 442 service tests, 221 client tests, about 3,787 contract checks, 676 page checks, 61 deliberate breaks. Review: specification and 4 rounds on the code, CLEAN; 1 large finding in the code. Tested and walked on the PC by Damir (23 of 23), committed (`0de5822`).
 - Not proved: the return of 1,000 real members after a restart; the time of one large member list on the network.
 - Next: batch 7b (data of a person) and batch 9 (pictures), each only after its own "go".
+
+## Session 14, third part — 2026-12-26 — batch 7b: the data of a person
+
+- Batch 7b (D-115), page 0.8.2: a member deletes the own address, names and messages; an owner can do it for a person who cannot. 496 service tests, 240 client tests, about 3,962 contract checks, 746 page checks (cloud only), more than 110 deliberate breaks. Review: 4 rounds on the code with fresh readers; 7 large findings in round 1, 1 in round 2, 0 after that.
+- Tested on the PC by Damir and walked to step 19 with two real accounts; committed (`2b7ee22`). Steps 20 to 26 are open: the ban stays after a deletion, and an owner deletes a person.
+- Found in the walk: a contact request that comes too early can make the cleaning one hour later. The correction has a test and is reviewed (2 files); it goes into the folder after batch P part 1 and the load test tool.
+- Recorded: the plan for the move from the old bot is agreed (D-116 to D-118), two more conditions for the release (D-119), D-113 has its final text.
+- Next: batch P part 1 (library calls for admins), the load test tool, the correction of 7b.
