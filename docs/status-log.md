@@ -162,4 +162,19 @@ One entry per session, newest last. `CLAUDE.md` §6 only points at the latest ha
 - Client change (D-105): a post is tried for 90 s, in order; page 0.5.1; review CLEAN after round 4. Committed (`dac4723`).
 - Batch 6b (D-106): limits, protected names, closed reports, page 0.6.0. 303 service tests, 174 client tests, about 3,419 contract checks, 201 deliberate breaks. Review: 9 rounds with fresh Opus readers, CLEAN; 5 large findings.
 - Recorded: Damir's answers for batches 7 and 8 and for the app wiring (D-107 – D-110). Lessons L73 – L76.
-- Next: Damir tests and commits 6b; then batches 7 and 8 from their threads. Prompt: `docs/prompts/session-14.md`.
+- 6b: tested and walked on the PC by Damir, committed (`728a9ae`). In the walk, QuIXI passed on a changed nickname.
+- Next: batches 7 and 8 from their threads. Prompt: `docs/prompts/session-14.md`.
+
+## Session 14 — 2026-12-25 — batch 7: real deletion
+
+- Batch 7 (D-107) built on top of 6b, page 0.7.0: a deleted text leaves the event log, normally in a minute; copies at most 35 days. Reviewed by fresh readers, tested and walked on the PC by Damir, committed (`a438875`).
+- Open: the rows of the walk that need the server. No server exists yet.
+- Recorded: D-111 (batch B1 of the app may be built on its own branch), D-112, D-113. `Spixi-Community` has a private GitHub remote.
+- Next: batch 8, then the small batch of D-110.
+
+## Session 14, second part — 2026-12-25 — batches 8 and 8b
+
+- Batch 8 (D-108), page 0.8.0: settings in the room, edit, one pin for each channel, quotes. 437 service tests, 213 client tests, about 3,728 contract checks. Review: 9 rounds, CLEAN. Tested and walked on the PC by Damir, committed (`61f2d4b`).
+- Batch 8b (D-110, D-114), page 0.8.1: the library loads the member list only when it changed; the pinned message has a sign; an "About" text for every member. 442 service tests, 221 client tests, about 3,787 contract checks, 676 page checks, 61 deliberate breaks. Review: specification and 4 rounds on the code, CLEAN; 1 large finding in the code. The test on the PC is open.
+- Not proved: the return of 1,000 real members after a restart; the time of one large member list on the network.
+- Next: batch 7b (data of a person) and batch 9 (pictures), each only after its own "go".
