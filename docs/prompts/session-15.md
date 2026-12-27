@@ -9,13 +9,12 @@ BE asks deferred (D-042). No AI attribution (D-046). Work in the connected folde
 I commit and push.
 
 ## First question
-What is committed: batch P part 1, the load test tool, the correction of 7b? Are steps 20 to 26 of the walk of 7b done?
+Which work is next? (Batch P part 1, the load test tool and the correction of 7b are committed. The walk of 7b is done, 28 of 28.)
 Show me one table, and what I must do next. Do not build anything new before my "go".
 
 ## Outcome (O)
 For: the members of the community at the launch.
-We know it worked when: the three changes are committed, and the walk of 7b passes to its end.
-Then ask me for the next "go", by the conditions for the release (move-plan.md, step 4a).
+We know it worked when: I have the open conditions for the release in one table (move-plan.md, step 4a) and gave the next "go".
 
 ## Scope
 In: Spixi-Community: service, host, Community.Client, room page, server scripts, protocol text, tests.
