@@ -24,5 +24,5 @@ Out: code in the Spixi app (work of the Spixi project, D-111); push; QuIXI and I
 Read the code first. Ask only what the documents do not answer.
 
 ## Export (E)
-Handoff, status log, lessons, DECISIONS rows (from the next free number, D-120), commit messages (no AI attribution), session-16 prompt.
+Handoff, status log, lessons, DECISIONS rows (from the next free number, D-121), commit messages (no AI attribution), session-16 prompt.
 ```
